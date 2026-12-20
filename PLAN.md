@@ -15,7 +15,7 @@ Written 20 December 2026.
 | 2 | Ramadan page | 1 | Built 20 December |
 | 3 | Dua pages | 27 + index | By 24 January |
 | 4 | 99 Names and prophets | 2 indexes, then single pages | After Ramadan starts |
-| 5 | Tools and other languages | A few | Only if phases 1 to 3 bring visitors |
+| 5 | Other languages | 10 per language | Only if the English pages bring visitors |
 
 Phase 1 comes first because it matches what makes the app different: questions answered with verses.
 
@@ -26,10 +26,30 @@ Phase 1 comes first because it matches what makes the app different: questions a
 - [ ] Deploy to Vercel
 - [ ] Choose the domain **before** adding pages. Moving later loses time. Set `NEXT_PUBLIC_SITE_URL`
 - [ ] Add the site to Google Search Console and submit `/sitemap.xml`
-- [ ] Turn on Vercel Web Analytics
-- [ ] Track store button clicks, and which page they came from
-- [ ] Use tagged store links: `referrer=utm_source...` for Google Play, a campaign link from App Store Connect for Apple
+- [ ] Set up download tracking (next section)
 - [ ] Replace the portfolio link in both store listings
+
+## Download tracking
+
+**Goal:** know which pages bring installs, so we improve the right ones. Do this before launch, because past visits can't be recovered.
+
+| Question | Tool |
+|---|---|
+| Which searches show the site? | Google Search Console |
+| Which pages do people visit? | Vercel Web Analytics |
+| Which page made them tap a store button? | A click event with the page and the store |
+| Did they install? | Tagged links, read in Play Console and App Store Connect |
+
+- [ ] Turn on Vercel Web Analytics and add its script to `layout.tsx`
+- [ ] Send a `store_click` event from `StoreButtons`, with `store` (apple or google) and `page`. Check first that our Vercel plan includes custom events
+- [ ] **Google Play:** add a `referrer` to the link, with `utm_source=website` and `utm_campaign=<page>`
+- [ ] **Apple:** create a campaign link in App Store Connect and use the page name as the campaign
+- [ ] Update the privacy page **before** turning this on. It must say what is counted, and "use no tracking tools" must be reworded
+- [ ] Test one tap per store on a real phone
+
+Keep it private: count pages and taps only. Never record what people type, their location or who they are.
+
+Small numbers may not show in the store reports, so trust the click counts first.
 
 ## Phase 1: topic pages
 
@@ -101,10 +121,44 @@ These searches are popular and have strong competitors, so they come later.
 
 ## Phase 5: only if the first phases work
 
-- **Online tasbih counter** (`/tasbih`): small to build, and useful enough to return to
-- **Urdu pages:** start with the 8 best topic pages. Needs a properly translated and licensed Urdu Quran translation
-- **Qibla finder in the browser:** possible, but phone compass support in browsers varies
-- **Prayer times by city:** skip for now. Big sites own these searches, and wrong times would hurt trust
+- **Other languages:** see the next section
+- **Live compass on `/qibla`:** the page gives the angle now. A moving compass is possible, but phone support in browsers varies
+- **Prayer times by city:** skip for now. Big sites own these searches. `/prayer-times` already works from the visitor's location
+
+## Languages
+
+**When:** after the English pages bring steady visitors, at the end-of-March check. Languages multiply the review work, so add one at a time.
+
+**Suggested order:** this is a judgment, not search data. Let the countries in Search Console and the stores decide.
+
+| Order | Language | Why | Watch out for |
+|---|---|---|---|
+| 1 | Urdu | Large audience, and reviewers should be easy to find from Pakistan | Right to left, and needs its own font |
+| 2 | Indonesian | Very large Muslim audience, left to right | Needs a native reviewer |
+| 3 | Turkish or French | Large audiences | Needs a native reviewer |
+| Later | Arabic | Very large audience | Strongest competition, and readers expect tafsir |
+
+**Start small:** the 8 best topic pages, `/duas` and `/ramadan` in one language. Add more only if those get visitors.
+
+### How to build it
+
+- [ ] Address: `/ur/quran/patience`. English stays where it is
+- [ ] Link the versions to each other with `hreflang`, and list them in the sitemap
+- [ ] Set `lang` and `dir` on each page. Test the layout right to left
+- [ ] Translate titles and descriptions from what people really search, not word for word
+- [ ] Add a visible language switcher. Never redirect people automatically
+
+### Rules
+
+- **Quran text:** use a published translation whose licence allows it, with credit. Never machine-translate verses
+- **Our own text:** a fluent Muslim reader must review it before publishing
+- Don't publish half-translated pages
+
+### The app and stores
+
+- **Store listings first:** translating the title, subtitle, keywords and description is quick and can help before any web page does
+- The app's Quran text and buttons are in English. Say so in the translated listing, so people aren't disappointed
+- Translate the app only if a language brings real installs
 
 ## Bringing people in without Google
 
