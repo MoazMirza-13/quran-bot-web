@@ -53,10 +53,11 @@ section { position: relative; }
 .phone img { width: 100%; height: 100%; border-radius: 12.6%/5.8%; }
 
 /* Skies */
-.skyline { position: absolute; left: 0; bottom: -1px; width: 100%; height: 46%; }
+.skyline { position: absolute; left: 0; bottom: -1px; width: 100%; height: 46%; overflow: visible; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.canvas .sky, .canvas .wall { display: none; }
+.canvas .copy, .canvas .hero .phone { will-change: transform; }
 .stars { position: absolute; inset: 0; width: 100%; height: 100%; }
-@keyframes twinkle { 50% { opacity: 0.2; } }
-.twinkle { animation: twinkle 5s ease-in-out infinite; }
 
 /* Fajr */
 .motion .hero { height: 300vh; }
@@ -65,8 +66,10 @@ section { position: relative; }
 .dawn { position: absolute; left: 50%; bottom: -30vmax; width: 110vmax; height: 80vmax; translate: -50%; background: radial-gradient(closest-side, #ffe0b0, rgb(255 178 140 / 0.75) 35%, rgb(255 178 140 / 0)); }
 .sky .skyline:nth-of-type(2) { color: #5a3aa6; }
 .sky .skyline:nth-of-type(3) { color: #2c1f6e; height: 38%; }
-.archbox { --aw: min(62svh, 42vw); position: absolute; width: var(--aw); left: calc(71% - var(--aw) / 2); top: 13svh; height: 87svh; }
-.wall { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; pointer-events: none; transform-origin: 50% 36%; will-change: transform; }
+.archbox { --aw: min(62svh, 42vw); --al: calc(71vw - var(--aw) / 2); --at: 13svh; position: absolute; width: var(--aw); left: var(--al); top: var(--at); height: 87svh; }
+/* Static picture only: with motion on, lib/dawn.ts draws the scene on a canvas */
+.wall { position: absolute; left: calc(var(--al) * -1); top: calc(var(--at) * -1); width: 100vw; height: 100vh; min-height: 620px; overflow: hidden; pointer-events: none; }
+.wall svg { position: absolute; left: var(--al); top: var(--at); width: var(--aw); overflow: visible; }
 .hero .phone { position: absolute; left: 50%; translate: -50%; top: 15svh; width: min(35svh, 24vw); }
 .copy { position: absolute; left: max(20px, (100% - 1240px) / 2); top: 54%; translate: 0 -50%; width: min(540px, 43vw); }
 .copy p { font-size: clamp(17px, 1.5vw, 21px); color: #d9d3f3; margin-top: 22px; max-width: 27em; }
@@ -111,7 +114,7 @@ section { position: relative; }
 .alerts dt { font-weight: 800; font-size: 21px; letter-spacing: -0.02em; }
 .alerts dd { margin: 0; }
 .finder { text-align: center; }
-.compass { width: min(100%, 62svh); margin-inline: auto; display: block; overflow: visible; filter: drop-shadow(0 34px 40px rgb(110 60 10 / 0.35)); }
+.compass { width: min(100%, 62svh); margin-inline: auto; display: block; overflow: visible; border-radius: 50%; box-shadow: 0 34px 50px -14px rgb(110 60 10 / 0.5); }
 #dial { rotate: -119deg; }
 .motion #dial { rotate: none; }
 #halo { transition: opacity 0.4s; }
@@ -200,7 +203,7 @@ footer nav a { padding-block: 10px; color: #d9d3f3; }
   .copy .stores { justify-content: center; margin-top: 18px; gap: 8px; }
   .store { padding: 9px 14px 9px 11px; font-size: 15px; gap: 9px; }
   .store svg { width: 24px; }
-  .archbox { --aw: min(84vw, 46svh); left: calc(50% - var(--aw) / 2); top: 336px; height: 70svh; }
+  .archbox { --aw: min(84vw, 46svh); --al: calc(50vw - var(--aw) / 2); --at: 336px; height: 70svh; }
   .hero .phone { width: calc(var(--aw) * 0.58); top: calc(var(--aw) * 0.3); }
 
   .motion .read .stage, .motion .ask .stage, .motion .pray .stage { align-items: start; }
@@ -254,6 +257,5 @@ footer nav a { padding-block: 10px; color: #d9d3f3; }
   .motion .moons { width: min(100%, 90vh); margin-block: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .twinkle { animation: none; }
   .store, summary::after { transition: none; }
 }

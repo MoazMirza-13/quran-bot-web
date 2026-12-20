@@ -15,7 +15,7 @@ export function Wall() {
   const arch = "M0 900V230C0 112 96 52 200 0C304 52 400 112 400 230V900Z";
   const inner = "M12 900V234C12 124 104 66 200 15C296 66 388 124 388 234V900";
   return (
-    <svg className="wall" viewBox="0 0 400 900" aria-hidden="true">
+    <div className="wall" aria-hidden="true"><svg viewBox="0 0 400 900">
       <defs>
         <pattern id="girih" width="66" height="66" patternUnits="userSpaceOnUse" viewBox="0 0 44 44">
           <g fill="none" stroke="#C9B8FF" strokeOpacity=".09">
@@ -30,7 +30,7 @@ export function Wall() {
       <path d={`M-2600-1600H3000V2600H-2600Z${arch}`} fill="url(#girih)" fillRule="evenodd" />
       <path d={arch} fill="none" stroke="#E8B96A" strokeWidth="3" />
       <path d={inner} fill="none" stroke="#E8B96A" strokeOpacity=".5" strokeWidth="1.2" />
-    </svg>
+    </svg></div>
   );
 }
 
@@ -64,7 +64,7 @@ export function Stars({ n = 60, seed = 7 }: { n?: number; seed?: number }) {
         i % 9 ? (
           <circle key={i} cx={x} cy={y} r={z} fill="#FFE6B8" opacity={o} />
         ) : (
-          <path key={i} className="twinkle" style={{ animationDelay: `${i % 5}s` }} fill="#FFE6B8" d={`M${x} ${round(y - 8)}l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z`} />
+          <path key={i} fill="#FFE6B8" d={`M${x} ${round(y - 8)}l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z`} />
         ),
       )}
     </svg>

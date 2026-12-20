@@ -32,7 +32,7 @@ const jsonLd = [
 ];
 
 const stores = { appStoreUrl, playUrl };
-const nameRows = [names.slice(0, 33), names.slice(33, 66), names.slice(66)];
+const nameRows = [names.slice(0, 20), names.slice(20, 40), names.slice(40, 60)];
 
 export default function Page() {
   return (

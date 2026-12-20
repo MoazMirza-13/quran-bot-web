@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { dhikr } from "@/data/content";
+import { dawnScene } from "@/lib/dawn";
 
 const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
 const $$ = <T extends Element = HTMLElement>(s: string) => gsap.utils.toArray<T>(s);
@@ -54,16 +55,22 @@ export default function Motion() {
       const toCentre = () => innerWidth / 2 - (box.offsetLeft + box.offsetWidth / 2);
       const grow = () => Math.max(innerWidth / box.offsetWidth, 1) * 2.6;
       gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: scrub(".hero") })
-        .to(".copy", { autoAlpha: 0, y: -80, duration: 0.22 }, 0)
+        // Never quite 0: a fully hidden layer is thrown away and has to be repainted on the way back
+        .to(".copy", { opacity: 0.002, y: -80, duration: 0.22 }, 0)
+        .set(".copy", { pointerEvents: "none" }, 0.2)
         .to(box, { x: toCentre, duration: 0.5, ease: "power1.inOut" }, 0)
-        .to(".wall", { scale: grow, duration: 0.6, ease: "power2.in" }, 0)
-        .set(".wall", { autoAlpha: 0 }, 0.6)
         .to(".hero .phone", { y: () => innerHeight * (innerWidth > 800 ? 0.16 : -0.02), scale: 0.94, duration: 0.6 }, 0)
-        .fromTo(".hero .dawn", { yPercent: 42 }, { yPercent: 0, duration: 1 }, 0)
-        .to(".hero .stars", { opacity: 0.15, y: -80, duration: 1 }, 0)
-        .fromTo(".hero .skyline:nth-of-type(2)", { y: 60 }, { y: 0, duration: 1 }, 0)
         .fromTo(".after", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.18 }, 0.55)
         .to({}, { duration: 0.15 });
+      const scene = dawnScene($(".hero .stage"), box);
+      if (scene) {
+        root.classList.add("canvas");
+        gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: scrub(".hero"), onUpdate: scene.draw })
+          .to(scene.state, { slide: 1, duration: 0.5, ease: "power1.inOut" }, 0)
+          .to(scene.state, { wall: grow, duration: 0.6, ease: "power2.in" }, 0)
+          .set(scene.state, { wall: 1000 }, 0.6)
+          .to(scene.state, { dawn: 0, stars: 0, far: 0, duration: 1 }, 0);
+      }
 
       /* Duha: words light up */
       gsap.timeline({ scrollTrigger: scrub(".read") })
@@ -161,7 +168,8 @@ export default function Motion() {
         jump.forEach((f) => f());
         gsap.ticker.remove(tick);
         lenis.destroy();
-        root.classList.remove("motion");
+        scene?.destroy();
+        root.classList.remove("motion", "canvas");
         chats.forEach((c) => gsap.set([c, ...c.querySelectorAll(".bubble, .answer > p, .verse")], { clearProps: "all" }));
         gsap.set("#dial", { clearProps: "all" });
       };
