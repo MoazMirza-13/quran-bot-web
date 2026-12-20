@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { contactEmail, siteUrl } from "@/lib/site";
+import { contactEmail, pageMeta, siteUrl } from "@/lib/site";
 import logo from "@/images/logo.webp";
 import "./privacy.css";
 
@@ -9,12 +8,7 @@ import "./privacy.css";
 const updated = "20 December 2026";
 const description = "What information Quran Bot uses, why, who handles it, and how to delete your account and data.";
 
-export const metadata: Metadata = {
-  title: "Privacy policy | Quran Bot",
-  description,
-  alternates: { canonical: "/privacy" },
-  openGraph: { title: "Quran Bot privacy policy", description, url: "/privacy" },
-};
+export const metadata = pageMeta("/privacy", "Privacy policy", description);
 
 const sections = [
   ["what", "What we collect"],
@@ -76,8 +70,12 @@ export default function Privacy() {
         </p>
         <h3>When you visit this website</h3>
         <p>
-          The site sets no cookies and has no forms. Our hosting provider processes basic technical data, such as your IP
+          The site sets no cookies and doesn’t ask for personal details. Our hosting provider processes basic technical data, such as your IP
           address and browser type, to deliver the pages and keep them secure.
+        </p>
+        <p>
+          The prayer times and Qibla pages ask for your location only when you tap the button. The calculation happens in
+          your browser, and we never receive or store your location.
         </p>
 
         <h2 id="phone">What stays on your phone</h2>

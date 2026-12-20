@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Footer, JsonLd } from "@/components/Shell";
 import { Compass, Moon, Phone, Skyline, Stars, StoreButtons, Wall } from "@/components/Art";
 import Motion from "@/components/Motion";
 import { chats, dhikr, duha, faqs, library } from "@/data/content";
+import { groups, topic } from "@/data/topics";
 import { names } from "@/data/names";
-import { appStoreUrl, description, playUrl, siteUrl } from "@/lib/site";
+import { appStoreUrl, contactEmail, description, pageMeta, playUrl, siteUrl, title } from "@/lib/site";
 import home from "@/images/home-dark.webp";
 import reader from "@/images/reader-light.webp";
 import explore from "@/images/explore-dark.webp";
@@ -12,7 +14,8 @@ import hero from "@/images/onboarding-hero.webp";
 import logo from "@/images/logo.webp";
 
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "WebSite", name: "Quran Bot", url: siteUrl },
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Quran Bot", alternateName: ["QuranBot", "Quran Bot app"], url: siteUrl, inLanguage: "en" },
+  { "@context": "https://schema.org", "@type": "Organization", name: "Quran Bot", url: siteUrl, logo: `${siteUrl}/icon.png`, email: contactEmail, sameAs: [appStoreUrl, playUrl] },
   {
     "@context": "https://schema.org",
     "@type": "MobileApplication",
@@ -32,13 +35,15 @@ const jsonLd = [
   },
 ];
 
+export const metadata = { ...pageMeta("/", title, description), title: { absolute: title } };
+
 const stores = { appStoreUrl, playUrl };
 const nameRows = [names.slice(0, 20), names.slice(20, 40), names.slice(40, 60)];
 
 export default function Page() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={jsonLd} />
       <Motion />
 
       <header className="nav">
@@ -69,7 +74,7 @@ export default function Page() {
             </div>
             <div className="copy">
               <h1>Your whole deen, from Fajr to Isha</h1>
-              <p>Read the Quran, ask Muslim AI, pray on time and keep your streak. All in one free app.</p>
+              <p>The free Islamic app to read the Quran, ask Muslim AI, pray on time and keep your streak.</p>
               <StoreButtons {...stores} />
             </div>
             <p className="after">A new day begins at Fajr. Quran Bot is there for all of it.</p>
@@ -223,6 +228,18 @@ export default function Page() {
           </div>
         </section>
 
+        <section className="index" data-prayer="Isha">
+          <div className="wrap">
+            <h2>What does the Quran say about…</h2>
+            {groups.map(([name, slugs]) => (
+              <div className="group" key={name}>
+                <h3>{name}</h3>
+                <ul>{slugs.map((s) => <li key={s}><Link href={`/quran/${s}`}>{topic(s)!.label}</Link></li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="faq" data-prayer="Isha">
           <div className="wrap split">
             <h2>Good to know</h2>
@@ -244,14 +261,7 @@ export default function Page() {
         </section>
       </main>
 
-      <footer>
-        <div className="wrap">
-          <span className="brand"><Image src={logo} alt="" width={34} height={34} />Quran Bot</span>
-          <nav aria-label="Footer">
-            <a href={appStoreUrl}>App Store</a><a href={playUrl}>Google Play</a><Link href="/privacy">Privacy policy</Link>
-          </nav>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

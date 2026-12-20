@@ -11,13 +11,15 @@ Written 20 December 2026.
 | Phase | What | Pages | When |
 |---|---|---|---|
 | 0 | Deploy and measure | 1 | Now |
-| 1 | Topic pages | 25 + index | By 3 January |
-| 2 | Ramadan page | 1 | By 10 January |
+| 1 | Topic pages | 25 + index | Built 20 December |
+| 2 | Ramadan page | 1 | Built 20 December |
 | 3 | Dua pages | 27 + index | By 24 January |
 | 4 | 99 Names and prophets | 2 indexes, then single pages | After Ramadan starts |
 | 5 | Tools and other languages | A few | Only if phases 1 to 3 bring visitors |
 
 Phase 1 comes first because it matches what makes the app different: questions answered with verses.
+
+**Built on 20 December:** all 25 topics, `/ramadan`, `/duas` (Quran duas only), `/names-of-allah`, `/prophets`, `/muslim-ai`, `/prayer-times`, `/salah-tracker`, `/qibla` and `/tasbih`. Still to do: someone knowledgeable should review the text, and phase 0 below.
 
 ## Phase 0: deploy and measure
 
@@ -115,7 +117,9 @@ These searches are popular and have strong competitors, so they come later.
 
 From `quran-bot/assets/CREDITS.md`. These matter more on public pages:
 
-- [ ] **English translation:** the database text looks like Talal Itani's Clear Quran, but this is not confirmed. The landing page quotes Sahih International. Choose one, check its terms and credit it
+- [x] **English translation on the new pages:** Talal Itani's Clear Quran, CC BY-ND 4.0. Free to use with credit, wording unchanged. Checked against clearquran.com
+- [ ] The landing page still quotes six Sahih International verses. Check its terms or switch them
+- [ ] The app uses the same translation, so it needs the same credit. Its copy may have the small errors listed in `scripts/fetch-verses.mjs`
 - [ ] **Dua translations:** came from UmmahAPI, which gives no licence. Check, or use another source
 - [ ] **99 Names audio:** reciter and licence unknown. Do not put it on the website
 - [ ] Copy Arabic from a verified source. Never retype it

@@ -1,0 +1,537 @@
+[
+ {
+  "id": "adam",
+  "name": "Adam",
+  "arabic": "آدَم",
+  "summary": "The first human and the first prophet. The Quran describes his creation, the angels being told to bow, Iblis refusing, and Adam's repentance after the lapse in the Garden.",
+  "passages": [
+   {
+    "surah": 2,
+    "ayah": 30,
+    "label": "The creation of Adam"
+   },
+   {
+    "surah": 2,
+    "ayah": 37,
+    "label": "Adam receives words of repentance"
+   },
+   {
+    "surah": 7,
+    "ayah": 11,
+    "label": "The refusal of Iblis"
+   }
+  ]
+ },
+ {
+  "id": "nuh",
+  "name": "Nuh",
+  "arabic": "نُوح",
+  "alsoKnownAs": "Noah",
+  "summary": "Called his people for many years and was met with rejection. He built the ark by command, and those with him were carried through the flood.",
+  "passages": [
+   {
+    "surah": 71,
+    "label": "Surah Nuh, his call to his people"
+   },
+   {
+    "surah": 11,
+    "ayah": 36,
+    "label": "The building of the ark"
+   },
+   {
+    "surah": 11,
+    "ayah": 42,
+    "label": "The flood and his son"
+   }
+  ]
+ },
+ {
+  "id": "ibrahim",
+  "name": "Ibrahim",
+  "arabic": "إِبْرَاهِيم",
+  "alsoKnownAs": "Abraham",
+  "summary": "Called the friend of God. He argued against idolatry, was thrown into a fire that was made cool, and was tested with the command concerning his son. He raised the foundations of the Kaaba with Ismail.",
+  "passages": [
+   {
+    "surah": 21,
+    "ayah": 51,
+    "label": "Breaking the idols"
+   },
+   {
+    "surah": 21,
+    "ayah": 69,
+    "label": "The fire made cool"
+   },
+   {
+    "surah": 37,
+    "ayah": 102,
+    "label": "The sacrifice"
+   },
+   {
+    "surah": 2,
+    "ayah": 127,
+    "label": "Raising the foundations of the House"
+   }
+  ]
+ },
+ {
+  "id": "ismail",
+  "name": "Ismail",
+  "arabic": "إِسْمَاعِيل",
+  "alsoKnownAs": "Ishmael",
+  "summary": "Son of Ibrahim, described as true to his promise. He helped raise the Kaaba and is remembered for his patience at the trial.",
+  "passages": [
+   {
+    "surah": 37,
+    "ayah": 101,
+    "label": "The forbearing son"
+   },
+   {
+    "surah": 19,
+    "ayah": 54,
+    "label": "True to his promise"
+   },
+   {
+    "surah": 2,
+    "ayah": 127,
+    "label": "Building the House"
+   }
+  ]
+ },
+ {
+  "id": "ishaq",
+  "name": "Ishaq",
+  "arabic": "إِسْحَاق",
+  "alsoKnownAs": "Isaac",
+  "summary": "Son of Ibrahim, given as good news to him and his wife in old age, and made a prophet.",
+  "passages": [
+   {
+    "surah": 11,
+    "ayah": 71,
+    "label": "The good news of Ishaq"
+   },
+   {
+    "surah": 37,
+    "ayah": 112,
+    "label": "A prophet among the righteous"
+   }
+  ]
+ },
+ {
+  "id": "yaqub",
+  "name": "Yaqub",
+  "arabic": "يَعْقُوب",
+  "alsoKnownAs": "Jacob",
+  "summary": "Son of Ishaq and father of Yusuf. The Quran shows his grief at losing Yusuf and his beautiful patience.",
+  "passages": [
+   {
+    "surah": 12,
+    "ayah": 18,
+    "label": "Beautiful patience"
+   },
+   {
+    "surah": 12,
+    "ayah": 86,
+    "label": "He complains only to God"
+   }
+  ]
+ },
+ {
+  "id": "yusuf",
+  "name": "Yusuf",
+  "arabic": "يُوسُف",
+  "alsoKnownAs": "Joseph",
+  "summary": "His story is told in one continuous surah — the dream, the well, the years in Egypt, the interpretation of the king's dream, and his forgiving of his brothers.",
+  "passages": [
+   {
+    "surah": 12,
+    "label": "Surah Yusuf, the whole account"
+   },
+   {
+    "surah": 12,
+    "ayah": 4,
+    "label": "The dream"
+   },
+   {
+    "surah": 12,
+    "ayah": 92,
+    "label": "He forgives his brothers"
+   }
+  ]
+ },
+ {
+  "id": "musa",
+  "name": "Musa",
+  "arabic": "مُوسَىٰ",
+  "alsoKnownAs": "Moses",
+  "summary": "The prophet named most often in the Quran. Raised in Pharaoh's house, spoken to at the valley, sent to Pharaoh, and given the Torah. He also travelled with the servant of God described in Surah Al-Kahf.",
+  "passages": [
+   {
+    "surah": 20,
+    "ayah": 9,
+    "label": "The fire and the call"
+   },
+   {
+    "surah": 26,
+    "ayah": 10,
+    "label": "Sent to Pharaoh"
+   },
+   {
+    "surah": 26,
+    "ayah": 63,
+    "label": "The parting of the sea"
+   },
+   {
+    "surah": 18,
+    "ayah": 60,
+    "label": "The journey with al-Khidr"
+   }
+  ]
+ },
+ {
+  "id": "harun",
+  "name": "Harun",
+  "arabic": "هَارُون",
+  "alsoKnownAs": "Aaron",
+  "summary": "Brother of Musa, given to him as a helper at his own request, and made a prophet alongside him.",
+  "passages": [
+   {
+    "surah": 20,
+    "ayah": 29,
+    "label": "Musa asks for a helper"
+   },
+   {
+    "surah": 19,
+    "ayah": 53,
+    "label": "Given as a prophet"
+   }
+  ]
+ },
+ {
+  "id": "dawud",
+  "name": "Dawud",
+  "arabic": "دَاوُۥد",
+  "alsoKnownAs": "David",
+  "summary": "Given the Zabur and a kingdom. Iron was made pliable for him, and the mountains and birds joined him in praise.",
+  "passages": [
+   {
+    "surah": 38,
+    "ayah": 18,
+    "label": "The mountains praise with him"
+   },
+   {
+    "surah": 21,
+    "ayah": 80,
+    "label": "Taught to make armour"
+   },
+   {
+    "surah": 2,
+    "ayah": 251,
+    "label": "Dawud and Jalut"
+   }
+  ]
+ },
+ {
+  "id": "sulayman",
+  "name": "Sulayman",
+  "arabic": "سُلَيْمَان",
+  "alsoKnownAs": "Solomon",
+  "summary": "Son of Dawud, given a kingdom and understanding of the speech of birds and other creatures. The Quran recounts the ant, the hoopoe, and the queen of Sheba.",
+  "passages": [
+   {
+    "surah": 27,
+    "ayah": 15,
+    "label": "The speech of the birds"
+   },
+   {
+    "surah": 27,
+    "ayah": 18,
+    "label": "The valley of the ants"
+   },
+   {
+    "surah": 27,
+    "ayah": 22,
+    "label": "The hoopoe and Sheba"
+   }
+  ]
+ },
+ {
+  "id": "ayyub",
+  "name": "Ayyub",
+  "arabic": "أَيُّوب",
+  "alsoKnownAs": "Job",
+  "summary": "Remembered for endurance through long affliction, and for calling upon his Lord without complaint against Him.",
+  "passages": [
+   {
+    "surah": 21,
+    "ayah": 83,
+    "label": "His call in affliction"
+   },
+   {
+    "surah": 38,
+    "ayah": 41,
+    "label": "Relief after the trial"
+   }
+  ]
+ },
+ {
+  "id": "yunus",
+  "name": "Yunus",
+  "arabic": "يُونُس",
+  "alsoKnownAs": "Jonah",
+  "summary": "Left his people, was swallowed by the fish, and called out from the darkness in the words remembered as the supplication of Yunus.",
+  "passages": [
+   {
+    "surah": 21,
+    "ayah": 87,
+    "label": "The call from the darkness"
+   },
+   {
+    "surah": 37,
+    "ayah": 139,
+    "label": "The account of Yunus"
+   },
+   {
+    "surah": 10,
+    "label": "Surah Yunus"
+   }
+  ]
+ },
+ {
+  "id": "zakariyya",
+  "name": "Zakariyya",
+  "arabic": "زَكَرِيَّا",
+  "alsoKnownAs": "Zechariah",
+  "summary": "Prayed for an heir in old age and was given the good news of Yahya.",
+  "passages": [
+   {
+    "surah": 19,
+    "ayah": 2,
+    "label": "His private prayer"
+   },
+   {
+    "surah": 3,
+    "ayah": 38,
+    "label": "The good news of Yahya"
+   }
+  ]
+ },
+ {
+  "id": "yahya",
+  "name": "Yahya",
+  "arabic": "يَحْيَىٰ",
+  "alsoKnownAs": "John",
+  "summary": "Son of Zakariyya, given wisdom while still a child, and described as dutiful to his parents.",
+  "passages": [
+   {
+    "surah": 19,
+    "ayah": 12,
+    "label": "Given the Book with strength"
+   },
+   {
+    "surah": 3,
+    "ayah": 39,
+    "label": "Confirming a word from God"
+   }
+  ]
+ },
+ {
+  "id": "isa",
+  "name": "Isa",
+  "arabic": "عِيسَىٰ",
+  "alsoKnownAs": "Jesus",
+  "summary": "Son of Maryam, born without a father, who spoke in the cradle and was given the Injil. The Quran describes him as a servant and messenger of God.",
+  "passages": [
+   {
+    "surah": 19,
+    "ayah": 16,
+    "label": "Maryam and the annunciation"
+   },
+   {
+    "surah": 19,
+    "ayah": 30,
+    "label": "He speaks in the cradle"
+   },
+   {
+    "surah": 3,
+    "ayah": 45,
+    "label": "A word from God"
+   },
+   {
+    "surah": 5,
+    "ayah": 110,
+    "label": "The signs he was given"
+   }
+  ]
+ },
+ {
+  "id": "muhammad",
+  "name": "Muhammad",
+  "arabic": "مُحَمَّد",
+  "summary": "The final messenger, sent as a mercy to the worlds, to whom the Quran was revealed over twenty-three years.",
+  "passages": [
+   {
+    "surah": 21,
+    "ayah": 107,
+    "label": "A mercy to the worlds"
+   },
+   {
+    "surah": 33,
+    "ayah": 40,
+    "label": "The seal of the prophets"
+   },
+   {
+    "surah": 96,
+    "ayah": 1,
+    "label": "The first revelation"
+   },
+   {
+    "surah": 93,
+    "label": "Surah Ad-Duha"
+   }
+  ]
+ },
+ {
+  "id": "hud",
+  "name": "Hud",
+  "arabic": "هُود",
+  "summary": "Sent to the people of ʿAd, who rejected him.",
+  "passages": [
+   {
+    "surah": 11,
+    "ayah": 50,
+    "label": "Hud and ʿAd"
+   },
+   {
+    "surah": 7,
+    "ayah": 65,
+    "label": "His call to his people"
+   }
+  ]
+ },
+ {
+  "id": "salih",
+  "name": "Salih",
+  "arabic": "صَالِح",
+  "summary": "Sent to Thamud, and given the she-camel as a sign, which his people hamstrung.",
+  "passages": [
+   {
+    "surah": 7,
+    "ayah": 73,
+    "label": "The she-camel as a sign"
+   },
+   {
+    "surah": 11,
+    "ayah": 61,
+    "label": "Salih and Thamud"
+   }
+  ]
+ },
+ {
+  "id": "lut",
+  "name": "Lut",
+  "arabic": "لُوط",
+  "alsoKnownAs": "Lot",
+  "summary": "Sent to a people who persisted in indecency; he and his household were delivered.",
+  "passages": [
+   {
+    "surah": 11,
+    "ayah": 77,
+    "label": "The guests and the town"
+   },
+   {
+    "surah": 26,
+    "ayah": 160,
+    "label": "The people of Lut"
+   }
+  ]
+ },
+ {
+  "id": "shuayb",
+  "name": "Shuʿayb",
+  "arabic": "شُعَيْب",
+  "summary": "Sent to Madyan, calling them to honest weights and measures alongside worship of God alone.",
+  "passages": [
+   {
+    "surah": 11,
+    "ayah": 84,
+    "label": "Full measure and weight"
+   },
+   {
+    "surah": 7,
+    "ayah": 85,
+    "label": "Shuʿayb and Madyan"
+   }
+  ]
+ },
+ {
+  "id": "idris",
+  "name": "Idris",
+  "arabic": "إِدْرِيس",
+  "alsoKnownAs": "Enoch",
+  "summary": "Described as truthful and a prophet, raised to a high station.",
+  "passages": [
+   {
+    "surah": 19,
+    "ayah": 56,
+    "label": "Truthful and a prophet"
+   },
+   {
+    "surah": 21,
+    "ayah": 85,
+    "label": "Among the patient"
+   }
+  ]
+ },
+ {
+  "id": "ilyas",
+  "name": "Ilyas",
+  "arabic": "إِلْيَاس",
+  "alsoKnownAs": "Elijah",
+  "summary": "Called his people away from the worship of Baʿl.",
+  "passages": [
+   {
+    "surah": 37,
+    "ayah": 123,
+    "label": "Ilyas and his people"
+   }
+  ]
+ },
+ {
+  "id": "alyasa",
+  "name": "Al-Yasaʿ",
+  "arabic": "ٱلْيَسَع",
+  "alsoKnownAs": "Elisha",
+  "summary": "Named among those favoured above the worlds.",
+  "passages": [
+   {
+    "surah": 6,
+    "ayah": 86,
+    "label": "Among those favoured"
+   },
+   {
+    "surah": 38,
+    "ayah": 48,
+    "label": "Among the excellent"
+   }
+  ]
+ },
+ {
+  "id": "dhulkifl",
+  "name": "Dhul-Kifl",
+  "arabic": "ذُو ٱلْكِفْل",
+  "summary": "Named among the patient and the righteous.",
+  "passages": [
+   {
+    "surah": 21,
+    "ayah": 85,
+    "label": "Among the patient"
+   },
+   {
+    "surah": 38,
+    "ayah": 48,
+    "label": "Among the excellent"
+   }
+  ]
+ }
+]

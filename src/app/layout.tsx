@@ -8,13 +8,13 @@ const naskh = Noto_Naskh_Arabic({ variable: "--font-naskh", subsets: ["arabic"],
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
+  title: { default: title, template: "%s | Quran Bot" },
   description,
   applicationName: "Quran Bot",
-  alternates: { canonical: "/" },
   itunes: { appId: appStoreId },
-  openGraph: { type: "website", url: "/", siteName: "Quran Bot", title, description },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: { card: "summary_large_image" },
+  // Paste the code from Google Search Console into this variable on Vercel
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export const viewport: Viewport = { themeColor: "#0D0F2B" };
