@@ -21,6 +21,8 @@ export default function Motion() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Look elements up here, never inside a callback: GSAP still calls those while it
+      // cleans up, after React has already removed the page.
       const root = document.documentElement;
       root.classList.add("motion");
 
@@ -35,7 +37,7 @@ export default function Motion() {
       });
 
       /* The sun in the nav follows the whole page */
-      const arc = $<SVGPathElement>("#arc"), sun = $("#sun"), len = arc.getTotalLength();
+      const arc = $<SVGPathElement>("#arc"), sun = $("#sun"), now = $("#now"), len = arc.getTotalLength();
       const moveSun = ({ progress }: ScrollTrigger) => {
         const p = arc.getPointAtLength(len * progress);
         gsap.set(sun, { attr: { cx: p.x, cy: p.y } });
@@ -44,7 +46,7 @@ export default function Motion() {
       $$("[data-prayer]").forEach((el) =>
         ScrollTrigger.create({
           trigger: el, start: "top 50%", end: "bottom 50%",
-          onToggle: (s) => { if (s.isActive) $("#now").textContent = el.dataset.prayer!; },
+          onToggle: (s) => { if (s.isActive) now.textContent = el.dataset.prayer!; },
         }),
       );
 
@@ -105,12 +107,12 @@ export default function Motion() {
       });
 
       /* Asr: the dial settles on the Kaaba */
-      const turn = $("#turn b"), dial = { off: 210 };
+      const turn = $("#turn b"), finder = $(".finder"), needle = $<SVGElement>("#dial"), dial = { off: 210 };
       const draw = () => {
         const o = Math.round(dial.off);
-        gsap.set("#dial", { rotation: -119 + dial.off, svgOrigin: "0 0" });
+        gsap.set(needle, { rotation: -119 + dial.off, svgOrigin: "0 0" });
         turn.textContent = Math.abs(o) < 3 ? "You’re facing the Kaaba" : `Turn ${Math.min(Math.abs(o), 360 - Math.abs(o))}° ${(o > 0 && o <= 180) || o < -180 ? "right" : "left"}`;
-        $(".finder").classList.toggle("locked", Math.abs(o) < 3);
+        finder.classList.toggle("locked", Math.abs(o) < 3);
       };
       gsap.timeline({ scrollTrigger: scrub(".pray", { start: "top 60%" }), onUpdate: draw })
         .to(dial, { off: -24, duration: 0.6, ease: "power1.inOut" })
@@ -169,7 +171,7 @@ export default function Motion() {
         scene?.destroy();
         root.classList.remove("motion", "canvas");
         chats.forEach((c) => gsap.set([c, ...c.querySelectorAll(".bubble, .answer > p, .verse")], { clearProps: "all" }));
-        gsap.set("#dial", { clearProps: "all" });
+        gsap.set(needle, { clearProps: "all" });
       };
     });
 
