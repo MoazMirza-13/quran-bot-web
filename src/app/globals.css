@@ -84,6 +84,7 @@ section { position: relative; }
 .ayah .ar { font-size: clamp(30px, min(4vw, 6.4vh), 58px); line-height: 1.65; text-align: right; color: #4a2db0; }
 .ayah .ar .w { display: inline-block; white-space: pre; }
 .ayah > .w { font-size: 17px; }
+.motion .ayah .w { opacity: 0.16; }
 .read .note { margin-top: 18px; }
 .facts { list-style: none; padding: 0; margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 26px; font-weight: 800; font-size: 18px; color: var(--purple); }
 .read .phone, .ask .phone { justify-self: center; width: min(350px, 38svh); }

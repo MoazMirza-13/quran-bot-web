@@ -74,7 +74,8 @@ export default function Motion() {
 
       /* Duha: words light up */
       gsap.timeline({ scrollTrigger: scrub(".read") })
-        .fromTo(".ayah .w", { opacity: 0.16 }, { opacity: 1, stagger: 0.5, ease: "none" })
+        // They start faded in globals.css: a refresh wipes inline start values of words not yet reached
+        .to(".ayah .w", { opacity: 1, stagger: 0.5, ease: "none" })
         .to({}, { duration: 1 });
       gsap.fromTo(".tilt", { rotateY: -38, rotateX: 14, rotateZ: 5 }, {
         rotateY: 14, rotateX: -2, rotateZ: -2, ease: "none", scrollTrigger: scrub(".read", { start: "top bottom" }),
