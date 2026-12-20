@@ -6,7 +6,7 @@ export const siteUrl = (host || "http://localhost:3000").replace(/\/$/, "");
 export const appStoreId = "6820219255";
 export const appStoreUrl = `https://apps.apple.com/app/id${appStoreId}`;
 export const playUrl = "https://play.google.com/store/apps/details?id=com.moazmirza.quranbot";
-export const privacyUrl = "https://www.termsfeed.com/live/41bdebdc-2ab1-4bf6-bfe8-a1a895b7e8c5";
+export const contactEmail = "moazmirza13@gmail.com"; // the support address on Google Play
 
 export const title = "Quran Bot: Muslim AI, Prayer Times & Quran App";
 export const description =

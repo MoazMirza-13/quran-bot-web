@@ -36,13 +36,11 @@ export default function Motion() {
 
       /* The sun in the nav follows the whole page */
       const arc = $<SVGPathElement>("#arc"), sun = $("#sun"), len = arc.getTotalLength();
-      ScrollTrigger.create({
-        start: 0, end: "max",
-        onUpdate: ({ progress }) => {
-          const p = arc.getPointAtLength(len * progress);
-          gsap.set(sun, { attr: { cx: p.x, cy: p.y } });
-        },
-      });
+      const moveSun = ({ progress }: ScrollTrigger) => {
+        const p = arc.getPointAtLength(len * progress);
+        gsap.set(sun, { attr: { cx: p.x, cy: p.y } });
+      };
+      ScrollTrigger.create({ start: 0, end: "max", onUpdate: moveSun, onRefresh: moveSun });
       $$("[data-prayer]").forEach((el) =>
         ScrollTrigger.create({
           trigger: el, start: "top 50%", end: "bottom 50%",

@@ -1,9 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Compass, Moon, Phone, Skyline, Stars, StoreButtons, Wall } from "@/components/Art";
 import Motion from "@/components/Motion";
 import { chats, dhikr, duha, faqs, library } from "@/data/content";
 import { names } from "@/data/names";
-import { appStoreUrl, description, playUrl, privacyUrl, siteUrl } from "@/lib/site";
+import { appStoreUrl, description, playUrl, siteUrl } from "@/lib/site";
 import home from "@/images/home-dark.webp";
 import reader from "@/images/reader-light.webp";
 import explore from "@/images/explore-dark.webp";
@@ -247,7 +248,7 @@ export default function Page() {
         <div className="wrap">
           <span className="brand"><Image src={logo} alt="" width={34} height={34} />Quran Bot</span>
           <nav aria-label="Footer">
-            <a href={appStoreUrl}>App Store</a><a href={playUrl}>Google Play</a><a href={privacyUrl}>Privacy policy</a>
+            <a href={appStoreUrl}>App Store</a><a href={playUrl}>Google Play</a><Link href="/privacy">Privacy policy</Link>
           </nav>
         </div>
       </footer>

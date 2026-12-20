@@ -1,0 +1,21 @@
+.policy { background: var(--cream); color: var(--ink); min-height: 100vh; color-scheme: light; padding: 18px 20px 90px; }
+.policy header, .policy main { width: min(720px, 100%); margin-inline: auto; }
+.policy main { margin-top: clamp(32px, 7vw, 72px); }
+.policy .date { margin-top: 14px; color: #5e5872; }
+.policy .sum { margin-block: 26px; font-size: clamp(20px, 2.6vw, 25px); line-height: 1.4; font-weight: 700; letter-spacing: -0.02em; color: #4a2db0; }
+.policy nav { margin-top: 30px; padding-block: 14px; border-block: 1px solid #d9cfe9; columns: 2; }
+.policy nav a { display: block; padding-block: 8px; break-inside: avoid; }
+.policy h2 { font-size: clamp(26px, 3.4vw, 34px); margin-top: 58px; scroll-margin-top: 24px; }
+.policy h3 { font-size: 20px; letter-spacing: -0.02em; margin-top: 26px; }
+.policy p, .policy ul, .policy dl { margin-top: 14px; }
+.policy ul { padding-left: 1.2em; }
+.policy li { margin-top: 8px; }
+.policy li::marker { color: var(--purple); }
+.policy main a { color: #5b2bc4; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.policy dl div { display: grid; grid-template-columns: 10em minmax(0, 1fr); gap: 4px 16px; padding-block: 11px; border-bottom: 1px solid #d9cfe9; }
+.policy dt { font-weight: 800; }
+.policy dd { margin: 0; }
+@media (max-width: 520px) {
+  .policy nav { columns: 1; }
+  .policy dl div { grid-template-columns: minmax(0, 1fr); }
+}
